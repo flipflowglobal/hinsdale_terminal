@@ -1,0 +1,569 @@
+{
+  "suite": "JDL.X2 Production Test Stack",
+  "timestamp": "2026-05-11T00:44:32.002730+00:00",
+  "modules": {
+    "upgrade": {
+      "tests": [
+        {
+          "name": "U1: uvicorn import",
+          "status": "PASS",
+          "duration_sec": 0.3836,
+          "result": "<module 'uvicorn' from 'C:\\\\Users\\\\david\\\\AppData\\\\Local\\\\Python\\\\pythoncore-3.14-64\\\\Lib\\\\site-packages\\\\uvicorn\\\\__init__.py'>"
+        },
+        {
+          "name": "U1: gunicorn import",
+          "status": "PASS",
+          "duration_sec": 0.0027,
+          "result": "<module 'gunicorn' from 'C:\\\\Users\\\\david\\\\AppData\\\\Local\\\\Python\\\\pythoncore-3.14-64\\\\Lib\\\\site-packages\\\\gunicorn\\\\__init__.py'>"
+        },
+        {
+          "name": "U1: run_production.py exists",
+          "status": "PASS",
+          "duration_sec": 0.0002,
+          "result": true
+        },
+        {
+          "name": "U1: gunicorn.conf.py exists",
+          "status": "PASS",
+          "duration_sec": 0.0002,
+          "result": true
+        },
+        {
+          "name": "U2: core.cache import",
+          "status": "PASS",
+          "duration_sec": 0.2327,
+          "result": "<module 'core.cache' from 'C:\\\\Users\\\\david\\\\Desktop\\\\JDL.X2\\\\core\\\\cache.py'>"
+        },
+        {
+          "name": "U2: cache get/set/delete available",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "U3: core.parallel_scanner import",
+          "status": "PASS",
+          "duration_sec": 0.0011,
+          "result": "<module 'core.parallel_scanner' from 'C:\\\\Users\\\\david\\\\Desktop\\\\JDL.X2\\\\core\\\\parallel_scanner.py'>"
+        },
+        {
+          "name": "U3: ParallelScanner class exists",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "U4: core.db_postgres import",
+          "status": "PASS",
+          "duration_sec": 0.0061,
+          "result": "<module 'core.db_postgres' from 'C:\\\\Users\\\\david\\\\Desktop\\\\JDL.X2\\\\core\\\\db_postgres.py'>"
+        },
+        {
+          "name": "U4: asyncpg import",
+          "status": "PASS",
+          "duration_sec": 0.2186,
+          "result": "<module 'asyncpg' from 'C:\\\\Users\\\\david\\\\AppData\\\\Local\\\\Python\\\\pythoncore-3.14-64\\\\Lib\\\\site-packages\\\\asyncpg\\\\__init__.py'>"
+        },
+        {
+          "name": "U5: core.websocket_bridge import",
+          "status": "PASS",
+          "duration_sec": 0.0009,
+          "result": "<module 'core.websocket_bridge' from 'C:\\\\Users\\\\david\\\\Desktop\\\\JDL.X2\\\\core\\\\websocket_bridge.py'>"
+        },
+        {
+          "name": "U5: websockets import",
+          "status": "PASS",
+          "duration_sec": 0.0039,
+          "result": "<module 'websockets' from 'C:\\\\Users\\\\david\\\\AppData\\\\Local\\\\Python\\\\pythoncore-3.14-64\\\\Lib\\\\site-packages\\\\websockets\\\\__init__.py'>"
+        },
+        {
+          "name": "U6: server.mjs exists",
+          "status": "PASS",
+          "duration_sec": 0.0002,
+          "result": true
+        },
+        {
+          "name": "U6: dist/index.html exists",
+          "status": "PASS",
+          "duration_sec": 0.0001,
+          "result": true
+        },
+        {
+          "name": "U6: Hinsdale dist/index.html exists",
+          "status": "PASS",
+          "duration_sec": 0.0001,
+          "result": true
+        },
+        {
+          "name": "U7: docker-compose.yml exists",
+          "status": "PASS",
+          "duration_sec": 0.0001,
+          "result": true
+        },
+        {
+          "name": "U7: docker-compose has 4+ services",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "U7: docker-compose has redis service",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "U8: core.mev_protect import",
+          "status": "PASS",
+          "duration_sec": 1.7332,
+          "result": "<module 'core.mev_protect' from 'C:\\\\Users\\\\david\\\\Desktop\\\\JDL.X2\\\\core\\\\mev_protect.py'>"
+        },
+        {
+          "name": "U8: send_private_tx available",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "U8: build_mev_bundle available",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "U9: core.ai_scoring import",
+          "status": "PASS",
+          "duration_sec": 0.001,
+          "result": "<module 'core.ai_scoring' from 'C:\\\\Users\\\\david\\\\Desktop\\\\JDL.X2\\\\core\\\\ai_scoring.py'>"
+        },
+        {
+          "name": "U9: scorer.heuristic_score returns value",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "U10: core.hardware_config import",
+          "status": "PASS",
+          "duration_sec": 0.0064,
+          "result": "<module 'core.hardware_config' from 'C:\\\\Users\\\\david\\\\Desktop\\\\JDL.X2\\\\core\\\\hardware_config.py'>"
+        },
+        {
+          "name": "U10: detects CPU cores",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "U10: detects RAM",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "U10: auto_tune sets env vars",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "Integration: /api/upgrades/status returns 200 & all upgrades active",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        }
+      ]
+    },
+    "engine": {
+      "tests": [
+        {
+          "name": "Rust bridge loads",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "Rust find_negative_cycles is callable",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "Rust bellman-ford returns list",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "Cython bellman-ford import",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "Python bellman-ford import (non-critical)",
+          "status": "SKIP",
+          "reason": "nexus_arb.algorithms missing"
+        },
+        {
+          "name": "Cython calc_sma",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "Cython calc_ema",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "Cython calc_volatility",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "Cython calc_spread",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "Cython compute_profit",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "Cython compute_flash_loan_profit",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "Cython compute_gas_usd",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "Cython weighted_consensus",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "Cython decay_weight",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        }
+      ]
+    },
+    "api": {
+      "tests": [
+        {
+          "name": "Endpoint: GET /api/health",
+          "status": "PASS",
+          "duration_sec": 3.4881,
+          "result": true
+        },
+        {
+          "name": "Endpoint: GET /api/status",
+          "status": "PASS",
+          "duration_sec": 0.0116,
+          "result": true
+        },
+        {
+          "name": "Endpoint: GET /api/config",
+          "status": "PASS",
+          "duration_sec": 0.0011,
+          "result": true
+        },
+        {
+          "name": "Endpoint: GET /api/agent/status",
+          "status": "PASS",
+          "duration_sec": 0.0011,
+          "result": true
+        },
+        {
+          "name": "Endpoint: GET /api/opportunities",
+          "status": "PASS",
+          "duration_sec": 0.0013,
+          "result": true
+        },
+        {
+          "name": "Endpoint: GET /api/wallet/balance",
+          "status": "PASS",
+          "duration_sec": 0.0012,
+          "result": true
+        },
+        {
+          "name": "Endpoint: GET /api/scan/arbitrage?chain=arbitrum",
+          "status": "PASS",
+          "duration_sec": 0.0011,
+          "result": true
+        },
+        {
+          "name": "Endpoint: GET /metrics",
+          "status": "PASS",
+          "duration_sec": 0.0046,
+          "result": true
+        },
+        {
+          "name": "Auth gate: GET /api/agent/start (needs auth)",
+          "status": "PASS",
+          "duration_sec": 0.0013,
+          "result": true
+        },
+        {
+          "name": "Auth gate: GET /api/admin/chains",
+          "status": "PASS",
+          "duration_sec": 0.0012,
+          "result": true
+        },
+        {
+          "name": "Static files: / serves HTML",
+          "status": "PASS",
+          "duration_sec": 0.0028,
+          "result": true
+        }
+      ]
+    },
+    "chain": {
+      "tests": [
+        {
+          "name": "RPC configured: ethereum",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "RPC non-empty: ethereum",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "RPC configured: arbitrum",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "RPC non-empty: arbitrum",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "RPC configured: optimism",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "RPC non-empty: optimism",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "RPC configured: base",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "RPC non-empty: base",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "RPC configured: polygon",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "RPC non-empty: polygon",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "RPC configured: bsc",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "RPC non-empty: bsc",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "Web3 import",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "Ethereum RPC connection",
+          "status": "PASS",
+          "duration_sec": 0.1297,
+          "result": true
+        },
+        {
+          "name": "ETH block number > 0",
+          "status": "PASS",
+          "duration_sec": 0.1427,
+          "result": true
+        },
+        {
+          "name": "ETH chain ID == 1",
+          "status": "PASS",
+          "duration_sec": 0.1333,
+          "result": true
+        },
+        {
+          "name": "Wallet address configured",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        }
+      ]
+    },
+    "security": {
+      "tests": [
+        {
+          "name": ".env file exists",
+          "status": "PASS",
+          "duration_sec": 0.0001,
+          "result": true
+        },
+        {
+          "name": "PRIVATE_KEY in .env (masked output)",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "JWT_SECRET in .env",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "CORS_ORIGINS in .env or fallback",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "RATE_LIMIT_MAX in .env or default",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "JWT token generation works",
+          "status": "PASS",
+          "duration_sec": 0.0004,
+          "result": true
+        },
+        {
+          "name": "JWT token verification works",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "CORS configured",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "Public endpoint accessible without auth",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        }
+      ]
+    },
+    "data": {
+      "tests": [
+        {
+          "name": "SQLite database exists",
+          "status": "PASS",
+          "duration_sec": 0.0009,
+          "result": true
+        },
+        {
+          "name": "DB has tables",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "JSON log file exists",
+          "status": "PASS",
+          "duration_sec": 0.0002,
+          "result": true
+        },
+        {
+          "name": "data/ directory structure complete",
+          "status": "PASS",
+          "duration_sec": 0.0003,
+          "result": true
+        }
+      ]
+    },
+    "perf": {
+      "tests": [
+        {
+          "name": "Rust bellman-ford 1000x: 0.0122s",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "Cython SMA 10000x: 0.0471s",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "ParallelScanner instantiation",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "API avg latency: 1.80ms",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        },
+        {
+          "name": "API P99 latency: 4.71ms",
+          "status": "PASS",
+          "duration_sec": 0.0,
+          "result": true
+        }
+      ]
+    }
+  },
+  "summary": {
+    "total": 88,
+    "passed": 87,
+    "failed": 0,
+    "skipped": 1,
+    "duration_sec": 9.1944
+  },
+  "success": true
+}

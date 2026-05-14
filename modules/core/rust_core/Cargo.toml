@@ -1,0 +1,20 @@
+[package]
+name = "jdlx-rust-core"
+version = "1.0.0"
+edition = "2021"
+description = "JDL.X Rust-accelerated core — Bellman-Ford, price feed, watchdog, wallet, transaction, shared mind"
+
+[lib]
+name = "jdlx_rust_core"
+crate-type = ["cdylib", "lib"]
+
+[dependencies]
+pyo3 = { version = "0.22", features = ["extension-module", "num-bigint"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rand = "0.8"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

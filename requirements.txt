@@ -1,0 +1,11 @@
+web3>=7.0,<8.0
+eth-account>=0.13,<1.0
+python-dotenv>=1.0
+numpy>=2.0
+scipy>=1.14
+requests>=2.32
+cryptography>=44.0
+# Optional
+numba>=0.61
+cvxpy>=1.6
+py-solc-x>=2.0,<3.0
