@@ -1,3 +1,0 @@
-LIBRARY shared_mind_cy.cp314-win_amd64.pyd
-EXPORTS
-PyInit_shared_mind_cy

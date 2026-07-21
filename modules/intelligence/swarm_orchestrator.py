@@ -70,7 +70,7 @@ class SwarmOrchestrator:
     # ── Health checker ────────────────────────────────────────────────────────
 
     async def _health_loop(self) -> None:
-        from intelligence.trading_agent import AgentStatus
+        from modules.intelligence.trading_agent import AgentStatus
         while self._running:
             await asyncio.sleep(_HEALTH_CHECK_INTERVAL)
             for agent in self._registry._agents.values():
@@ -91,7 +91,7 @@ class SwarmOrchestrator:
         Returns a majority-vote signal: BUY / SELL / HOLD along with
         vote counts and total swarm PnL.
         """
-        from intelligence.trading_agent import AgentStatus
+        from modules.intelligence.trading_agent import AgentStatus
         running = [
             a for a in self._registry._agents.values()
             if a.status == AgentStatus.RUNNING
@@ -134,7 +134,7 @@ class SwarmOrchestrator:
         if not agents:
             return {}
         try:
-            from nexus_arb.shapley_scorer import ShapleyScorer
+            from modules.nexus_arb.shapley_scorer import ShapleyScorer
             pnls = {a.id: max(a.total_pnl, 0.0) for a in agents}
             agent_ids = list(pnls.keys())
             vals = [pnls[aid] for aid in agent_ids]
@@ -165,7 +165,7 @@ class SwarmOrchestrator:
         strategy_filter: Optional[str] = None,
     ) -> List[str]:
         """Start all (optionally filtered) idle agents. Returns list of started IDs."""
-        from intelligence.trading_agent import AgentStatus
+        from modules.intelligence.trading_agent import AgentStatus
         started = []
         for agent in list(self._registry._agents.values()):
             if agent.status != AgentStatus.IDLE:
@@ -181,7 +181,7 @@ class SwarmOrchestrator:
         strategy_filter: Optional[str] = None,
     ) -> List[str]:
         """Stop all (optionally filtered) running agents. Returns list of stopped IDs."""
-        from intelligence.trading_agent import AgentStatus
+        from modules.intelligence.trading_agent import AgentStatus
         stopped = []
         for agent in list(self._registry._agents.values()):
             if agent.status != AgentStatus.RUNNING:

@@ -9,7 +9,7 @@ Additive monkey-patch layer that transparently applies:
   - SQLite encryption wrapper
 
 Usage (single import at entrypoint):
-    from ghost import apply_ghost_patches
+    from modules.ghost import apply_ghost_patches
     apply_ghost_patches()
 """
 
@@ -30,7 +30,7 @@ def _auto_load_keystore():
         logger.warning("GHOST_MASTER_KEY set but keystore not found: %s", keystore_path)
         return
     try:
-        from ghost.keystore import Keystore
+        from modules.ghost.keystore import Keystore
         ks = Keystore.load(str(keystore_path), master_key)
         ks.export_env(prefix="")
         logger.info("Keystore loaded — %d secrets injected into os.environ", len(ks.all_keys()))
@@ -42,12 +42,12 @@ def apply_ghost_patches(proxy_list=None):
     _auto_load_keystore()
 
     # Inject RPC URLs from keystore (replaces hardcoded API keys in .env)
-    from ghost.rpc_builder import inject_rpc_urls as _inject_rpc
+    from modules.ghost.rpc_builder import inject_rpc_urls as _inject_rpc
     _inject_rpc()
 
-    from ghost.proxy import patch_requests as _patch_proxy
-    from ghost.headers import patch_headers as _patch_headers
-    from ghost.jitter import patch_time_sleep as _patch_jitter
+    from modules.ghost.proxy import patch_requests as _patch_proxy
+    from modules.ghost.headers import patch_headers as _patch_headers
+    from modules.ghost.jitter import patch_time_sleep as _patch_jitter
 
     _patch_proxy(proxy_list)
     _patch_headers()

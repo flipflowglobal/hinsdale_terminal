@@ -16,7 +16,7 @@ Solution:
     async autonomy.py via run_in_executor).
 
 Usage:
-    from engine.price_cache import price_cache
+    from modules.engine.price_cache import price_cache
 
     # In any price-fetching method:
     def get_price(self) -> float:

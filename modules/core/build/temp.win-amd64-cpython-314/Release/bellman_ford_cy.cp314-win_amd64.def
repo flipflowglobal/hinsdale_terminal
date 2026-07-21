@@ -1,3 +1,0 @@
-LIBRARY bellman_ford_cy.cp314-win_amd64.pyd
-EXPORTS
-PyInit_bellman_ford_cy

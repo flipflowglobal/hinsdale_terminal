@@ -13,7 +13,7 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from vault.wallet_config import WalletConfig
-    from engine.portfolio import Portfolio
+    from modules.engine.portfolio import Portfolio
 
 logger = logging.getLogger("aureon.executor")
 

@@ -19,8 +19,8 @@ import logging
 import time
 from typing import Optional
 
-from watchdog.agents.base import WatchdogAgent
-from watchdog.event_bus import EventBus, EventSeverity, EventType, WatchdogEvent
+from modules.watchdog.agents.base import WatchdogAgent
+from modules.watchdog.event_bus import EventBus, EventSeverity, EventType, WatchdogEvent
 
 logger = logging.getLogger("watchdog.agent.trade")
 
@@ -63,7 +63,7 @@ class TradeLoopAgent(WatchdogAgent):
         """Lazy-init Thompson Sampler for DEX arm selection (soft-fail)."""
         if self._ts_sampler is None:
             try:
-                from nexus_arb.thompson_sampling import HierarchicalThompsonSampler
+                from modules.nexus_arb.thompson_sampling import HierarchicalThompsonSampler
                 self._ts_sampler = HierarchicalThompsonSampler()
             except Exception:
                 pass
@@ -89,13 +89,13 @@ class TradeLoopAgent(WatchdogAgent):
         """Import loop/memory singletons. Returns True if available."""
         if self._loop_ref is None:
             try:
-                from intelligence.autonomy import loop as _loop
+                from modules.intelligence.autonomy import loop as _loop
                 self._loop_ref = _loop
             except Exception:
                 return False
         if self._memory_ref is None:
             try:
-                from intelligence.memory import memory as _mem
+                from modules.intelligence.memory import memory as _mem
                 self._memory_ref = _mem
             except Exception:
                 pass

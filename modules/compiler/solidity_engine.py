@@ -54,8 +54,8 @@ from typing import Any, Optional
 import requests
 from web3 import Web3
 
-from engine.compiler.contract_registry import ContractSpec
-from engine.mainnet.alchemy_client import AlchemyClient
+from .contract_registry import ContractSpec
+from modules.engine.mainnet.alchemy_client import AlchemyClient
 
 log = logging.getLogger("aureon.nexus_compiler")
 

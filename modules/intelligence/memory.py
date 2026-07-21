@@ -5,7 +5,7 @@ Key-value store scoped per agent_id.  Uses aiosqlite for non-blocking
 I/O so it integrates cleanly with the FastAPI / asyncio event loop.
 
 Usage:
-    from intelligence.memory import memory
+    from modules.intelligence.memory import memory
 
     await memory.init_db()
     await memory.store("AUREON", "last_price", "3200.50")

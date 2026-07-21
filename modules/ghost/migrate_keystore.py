@@ -102,7 +102,7 @@ def main():
     master_key = _generate_master_key()
     print(f"\n  [1/4] Generated GHOST_MASTER_KEY")
 
-    from ghost.keystore import Keystore
+    from modules.ghost.keystore import Keystore
     ks = Keystore.create(str(KEYSTORE_PATH), master_key)
 
     for env_key, ks_key in MIGRATE_KEYS.items():

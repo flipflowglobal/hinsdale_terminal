@@ -27,18 +27,18 @@ import logging
 import os
 from pathlib import Path
 
-from watchdog.agents.db_agent       import DatabaseAgent
-from watchdog.agents.file_agent     import FileAgent
-from watchdog.agents.process_agent  import ProcessAgent
-from watchdog.agents.resource_agent import ResourceAgent
-from watchdog.agents.service_agent  import ServiceAgent
-from watchdog.agents.trade_agent    import TradeLoopAgent
-from watchdog.event_bus             import (
+from modules.watchdog.agents.db_agent       import DatabaseAgent
+from modules.watchdog.agents.file_agent     import FileAgent
+from modules.watchdog.agents.process_agent  import ProcessAgent
+from modules.watchdog.agents.resource_agent import ResourceAgent
+from modules.watchdog.agents.service_agent  import ServiceAgent
+from modules.watchdog.agents.trade_agent    import TradeLoopAgent
+from modules.watchdog.event_bus             import (
     EventBus, EventSeverity, WatchdogEvent, event_bus,
 )
-from watchdog.healing.actions       import HealEscalation, HealingStrategy, healing_strategy
-from watchdog.mind.sync             import SharedMind, shared_mind
-from watchdog.registry              import AgentRegistry, discover_python_files
+from modules.watchdog.healing.actions       import HealEscalation, HealingStrategy, healing_strategy
+from modules.watchdog.mind.sync             import SharedMind, shared_mind
+from modules.watchdog.registry              import AgentRegistry, discover_python_files
 
 logger = logging.getLogger("watchdog.kernel")
 
@@ -225,7 +225,7 @@ class WatchdogKernel:
     def _init_regime_clf(self) -> None:
         """Lazy-init HMM regime classifier (soft-fail)."""
         try:
-            from nexus_arb.regime_classifier import RegimeClassifier
+            from modules.nexus_arb.regime_classifier import RegimeClassifier
             self._regime_clf = RegimeClassifier()
         except Exception:
             pass

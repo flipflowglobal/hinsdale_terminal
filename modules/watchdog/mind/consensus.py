@@ -33,8 +33,8 @@ from dataclasses import dataclass, field
 from enum import Enum, auto
 from typing import Dict, List
 
-from watchdog.event_bus  import WatchdogEvent
-from watchdog.mind.shard import AgentShard
+from modules.watchdog.event_bus  import WatchdogEvent
+from modules.watchdog.mind.shard import AgentShard
 
 logger = logging.getLogger("watchdog.mind.consensus")
 

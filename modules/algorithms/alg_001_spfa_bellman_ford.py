@@ -100,11 +100,11 @@ class SPFABellmanFord:
                             # Negative cycle detected — trace it
                             cycle = self._trace_cycle(prev, v, nodes)
                             if cycle:
-                                profit = self._compute_profit(cycle, prices)
+                                profit = self._compute_profit(cycle, graph)
                                 cycles.append(ArbitrageCycle(
-                                    path=[nodes[i] for i in cycle],
+                                    path=cycle,
                                     profit_pct=profit,
-                                    gross_rate=np.exp(profit / 100.0),
+                                    gross_rate=float(np.exp(profit / 100.0)),
                                 ))
                             if len(cycles) >= self.config.max_cycles:
                                 break
@@ -116,35 +116,53 @@ class SPFABellmanFord:
 
         return cycles
 
-    def _trace_cycle(self, prev: dict, start: str, nodes: list[str]) -> list[int]:
-        """Trace the negative cycle backward from start."""
-        visited = set()
+    def _trace_cycle(self, prev: dict, start: str, nodes: list[str]) -> list[str]:
+        """Trace the negative cycle backward from ``start``.
+
+        Returns the cycle as an ordered, closed list of node names (the first
+        node repeated at the end), e.g. ``["A", "C", "B", "A"]``. Following the
+        predecessor pointers ``len(nodes)`` times from ``start`` is guaranteed to
+        land on a vertex that lies on the negative cycle; from there we walk the
+        predecessor chain until it closes. Returns ``[]`` if no closed cycle is
+        found (e.g. a broken predecessor chain).
+        """
         v = start
-        path = []
-        for _ in range(len(nodes) + 1):
-            if v in visited:
-                # Found cycle — extract it
-                idx = path.index(v)
-                return list(range(idx, len(path)))
-            visited.add(v)
-            path.append(v)
+        for _ in range(len(nodes)):
             v = prev.get(v)
             if v is None:
                 return []
-        return path
 
-    def _compute_profit(self, cycle_indices: list[int], prices: dict) -> float:
-        """Compute profit percentage for a cycle."""
-        if len(cycle_indices) < 2:
+        # v is now guaranteed to be on the cycle.
+        cycle = [v]
+        cur = prev.get(v)
+        while cur is not None and cur != v:
+            cycle.append(cur)
+            cur = prev.get(cur)
+            if len(cycle) > len(nodes):
+                return []
+        if cur != v:
+            return []
+        cycle.append(v)          # close the loop
+        cycle.reverse()          # forward traversal order
+        return cycle
+
+    def _compute_profit(self, cycle: list[str], graph: dict[str, dict[str, float]]) -> float:
+        """Return the profit percentage of a cycle of node names.
+
+        Each graph edge weight is ``-ln(rate)``, so the product of rates around
+        the cycle is ``exp(-Σ weights)``. A profitable (negative-weight) cycle
+        yields a product > 1; profit_pct is ``(product - 1) * 100``.
+        """
+        if len(cycle) < 2:
             return 0.0
-        keys = list(prices.keys())
-        rate = 1.0
-        for i in range(len(cycle_indices) - 1):
-            for pair, r in prices.items():
-                fr, to = pair.split("-")
-                # Match logic — simplified
-                pass
-        return 0.0
+        total_weight = 0.0
+        for src, dst in zip(cycle, cycle[1:]):
+            edge = graph.get(src, {}).get(dst)
+            if edge is None:
+                return 0.0
+            total_weight += edge
+        gross_rate = float(np.exp(-total_weight))
+        return (gross_rate - 1.0) * 100.0
 
     def compute(self, ctx: dict) -> dict:
         """Public compute entry point."""

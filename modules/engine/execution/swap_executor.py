@@ -36,8 +36,8 @@ from typing import Optional
 from web3 import Web3
 
 from vault.wallet_config import WalletConfig
-from engine.mainnet.alchemy_client      import AlchemyClient
-from engine.mainnet.transaction_manager import TransactionManager
+from modules.engine.mainnet.alchemy_client      import AlchemyClient
+from modules.engine.mainnet.transaction_manager import TransactionManager
 
 logger = logging.getLogger("aureon.swap_executor")
 
@@ -251,7 +251,7 @@ class SwapExecutor:
         Falls back to a conservative estimate if the RPC call fails.
         """
         try:
-            from engine.market_data import MarketData
+            from modules.engine.market_data import MarketData
             eth_price = MarketData().get_price()
         except Exception as exc:
             logger.debug("MarketData price fetch failed, using fallback: %s", exc)

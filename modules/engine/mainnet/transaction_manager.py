@@ -55,7 +55,7 @@ from typing import Optional
 
 from web3 import Web3
 
-from engine.mainnet.alchemy_client import AlchemyClient
+from modules.engine.mainnet.alchemy_client import AlchemyClient
 
 logger = logging.getLogger("aureon.transaction_manager")
 

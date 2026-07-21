@@ -4,6 +4,8 @@ python-dotenv>=1.0
 numpy>=2.0
 scipy>=1.14
 requests>=2.32
+aiosqlite>=0.19
+httpx>=0.27
 cryptography>=44.0
 # Optional
 numba>=0.61

@@ -21,7 +21,7 @@ logger = logging.getLogger(__name__)
 
 from dotenv import load_dotenv
 
-from engine.price_cache import price_cache
+from modules.engine.price_cache import price_cache
 
 load_dotenv()
 
@@ -62,8 +62,8 @@ class ArbitrageScanner:
 
         if rpc:
             try:
-                from engine.dex.uniswap_v3 import UniswapV3
-                from engine.dex.sushiswap  import SushiSwap
+                from modules.engine.dex.uniswap_v3 import UniswapV3
+                from modules.engine.dex.sushiswap  import SushiSwap
                 self._uni   = UniswapV3(rpc)
                 self._sushi = SushiSwap(rpc)
                 if not self._uni.is_connected():
@@ -244,7 +244,7 @@ class ArbitrageScanner:
         Falls back to empty list if nexus_arb is unavailable.
         """
         try:
-            from nexus_arb.bellman_ford import BellmanFordScanner
+            from modules.nexus_arb.bellman_ford import BellmanFordScanner
             scanner = BellmanFordScanner(w3=w3)
             routes  = await scanner.scan()
             logger.info(

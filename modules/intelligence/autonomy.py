@@ -28,8 +28,8 @@ from datetime import datetime, timezone
 
 from dotenv import load_dotenv
 
-from intelligence.memory import memory
-from engine.price_cache  import price_cache
+from modules.intelligence.memory import memory
+from modules.engine.price_cache  import price_cache
 
 load_dotenv()
 
@@ -62,7 +62,7 @@ class AgentLoop:
     def _init_kalman(self) -> None:
         """Lazy-initialise the IMM Kalman filter (soft-fail)."""
         try:
-            from nexus_arb.kalman_filter import KalmanFilter
+            from modules.nexus_arb.kalman_filter import KalmanFilter
             self._kalman = KalmanFilter()
         except Exception:
             self._kalman = None
@@ -85,13 +85,13 @@ class AgentLoop:
 
     def _build_engine(self) -> dict:
         """Build engine modules (called once; synchronous import is OK at startup)."""
-        from engine.market_data                  import MarketData
-        from engine.portfolio                    import Portfolio
-        from engine.risk_manager                 import RiskManager
-        from engine.strategies.mean_reversion    import MeanReversionStrategy
-        from engine.arbitrage.arbitrage_scanner  import ArbitrageScanner
-        from engine.dex.liquidity_monitor        import LiquidityMonitor
-        from engine.execution.executor           import Executor
+        from modules.engine.market_data                  import MarketData
+        from modules.engine.portfolio                    import Portfolio
+        from modules.engine.risk_manager                 import RiskManager
+        from modules.engine.strategies.mean_reversion    import MeanReversionStrategy
+        from modules.engine.arbitrage.arbitrage_scanner  import ArbitrageScanner
+        from modules.engine.dex.liquidity_monitor        import LiquidityMonitor
+        from modules.engine.execution.executor           import Executor
 
         rpc = os.getenv("RPC_URL") or os.getenv("ETH_RPC")
         self._init_kalman()
@@ -183,7 +183,7 @@ class AgentLoop:
         # ── Start cross-language supervisor ────────────────────────────────────
         try:
             from supervisor import Supervisor
-            from engine.resilient_price_engine import ResilientPriceEngine
+            from modules.engine.resilient_price_engine import ResilientPriceEngine
             self._supervisor   = Supervisor()
             await self._supervisor.start()
             self._price_engine = ResilientPriceEngine(supervisor=self._supervisor)
@@ -191,7 +191,7 @@ class AgentLoop:
         except Exception as exc:
             logger.warning("Supervisor unavailable (%s) — Python-only mode", exc)
             try:
-                from engine.resilient_price_engine import ResilientPriceEngine
+                from modules.engine.resilient_price_engine import ResilientPriceEngine
                 self._price_engine = ResilientPriceEngine(supervisor=None)
             except Exception as exc:
                 logger.debug("Fallback ResilientPriceEngine init failed: %s", exc)

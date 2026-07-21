@@ -8,13 +8,13 @@ fresh code without holding stale references.
 
 Example
 -------
-    from hotswap.loader import safe_import, extension_available
+    from modules.hotswap.loader import safe_import, extension_available
 
     if extension_available("engine.portfolio"):
         port_mod = safe_import("engine.portfolio")
         Portfolio = port_mod.Portfolio
     else:
-        from engine.portfolio_py import Portfolio   # pure-Python fallback
+        from modules.engine.portfolio_py import Portfolio   # pure-Python fallback
 """
 
 from __future__ import annotations

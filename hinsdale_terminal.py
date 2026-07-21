@@ -129,7 +129,8 @@ class HinsdaleTerminal:
         print(f"  {C['B']}SYSTEM STATUS{C['R']}\n")
         print(f"  Chain:          {C['C']}{self.chain.upper()}{C['R']}")
         print(f"  Wallet:         {self.wallet}")
-        print(f"  Dry Run:        {'YES \033[92m(safe)' if self.dry_run else 'NO \033[91m(LIVE)'}\033[0m")
+        dry_state = f"YES {C['G']}(safe)" if self.dry_run else f"NO {C['Rr']}(LIVE)"
+        print(f"  Dry Run:        {dry_state}{C['R']}")
         print(f"  Scan Interval:  {self.scan_interval}s")
         print(f"  Min Profit:     ${self.min_profit:.2f}")
         print(f"  Agents:         {len(self.agents)}")

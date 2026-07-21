@@ -28,7 +28,7 @@ class FlashLoanExecutor:
         if w3 is None:
             return
         try:
-            from nexus_arb.flash_loan_executor import FlashLoanExecutor as Delegate
+            from modules.nexus_arb.flash_loan_executor import FlashLoanExecutor as Delegate
             self._delegate = Delegate(w3, self._make_tx_manager(), receiver_address=self._receiver)
             logger.info("nexus_arb FlashLoanExecutor delegate initialised")
         except Exception as exc:
@@ -38,7 +38,7 @@ class FlashLoanExecutor:
         class _TxManager:
             def __init__(self, w3, config):
                 self.w3 = w3
-                from core.wallet import Wallet
+                from modules.core.wallet import Wallet  # NOTE: modules.core.wallet is not present; guarded by caller's try/except
                 self._wallet = Wallet(config=config)
                 self.address = self._wallet.address
             def sign(self, tx):

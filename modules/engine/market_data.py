@@ -14,7 +14,7 @@ import logging
 import os
 import requests
 
-from engine.price_cache import price_cache
+from modules.engine.price_cache import price_cache
 
 logger = logging.getLogger("aureon.market_data")
 

@@ -5,7 +5,7 @@ Pipeline: simulate → balance_before → build → sign → broadcast → verif
 DRY_RUN defaults to True for safety. Override via config or env.
 """
 
-import os, json, time, logging
+import os, json, time, logging, threading
 from dataclasses import dataclass, field
 from typing import Optional
 from dotenv import load_dotenv
@@ -20,6 +20,11 @@ from modules.execution.balance_verifier import BalanceVerifier, BalanceSnapshot
 from modules.execution.reorg_monitor import ReorgMonitor, ReorgAlert
 
 logger = logging.getLogger("production_executor")
+
+# Fallback gas limit used when eth_estimateGas fails: a sane baseline for a
+# complex contract call (~250k gas) times a safety buffer. Overridable via env.
+FALLBACK_GAS_BASELINE = int(os.getenv("FALLBACK_GAS_BASELINE", "250000"))
+FALLBACK_GAS_SAFETY_MULTIPLIER = float(os.getenv("FALLBACK_GAS_SAFETY_MULTIPLIER", "2.0"))
 
 
 @dataclass
@@ -59,6 +64,7 @@ class ProductionExecutor:
         self.reorg_monitor = ReorgMonitor(w3)
 
         self._nonce = None
+        self._nonce_lock = threading.Lock()
         self.history: list[ExecutionLog] = []
 
         load_dotenv()
@@ -66,16 +72,31 @@ class ProductionExecutor:
             self.dry_run = False
 
     def _get_nonce(self) -> int:
-        """Get and cache nonce."""
-        if self._nonce is None:
-            self._nonce = self.w3.eth.get_transaction_count(self.address)
-        else:
-            self._nonce += 1
-        return self._nonce
+        """Get next nonce, reconciling the local cache with the chain.
+
+        Re-queries the pending nonce on every call and takes the max of
+        (chain pending, local + 1) so concurrent sends or dropped txs can
+        never cause a reused or skipped nonce. Thread-safe.
+        """
+        with self._nonce_lock:
+            try:
+                chain_nonce = self.w3.eth.get_transaction_count(self.address, "pending")
+            except Exception as e:
+                if not self.dry_run:
+                    raise
+                # Dry run may have no chain connection; fall back to local counter
+                logger.warning(f"Nonce query failed in dry run, using local counter: {e}")
+                chain_nonce = 0
+            if self._nonce is None:
+                self._nonce = chain_nonce
+            else:
+                self._nonce = max(self._nonce + 1, chain_nonce)
+            return self._nonce
 
     def reset_nonce(self):
         """Force nonce refresh on next call."""
-        self._nonce = None
+        with self._nonce_lock:
+            self._nonce = None
 
     def execute(self, tx_params: dict, action: str = "transaction",
                 tokens: Optional[list[str]] = None,
@@ -115,8 +136,12 @@ class ProductionExecutor:
             if "gas" not in tx:
                 try:
                     tx["gas"] = int(self.w3.eth.estimate_gas(tx) * gas_limit_buffer)
-                except Exception:
-                    tx["gas"] = 500_000
+                except Exception as e:
+                    tx["gas"] = int(FALLBACK_GAS_BASELINE * FALLBACK_GAS_SAFETY_MULTIPLIER)
+                    logger.warning(
+                        f"Gas estimation failed ({e}); using fallback gas limit {tx['gas']} "
+                        f"({FALLBACK_GAS_BASELINE} baseline x {FALLBACK_GAS_SAFETY_MULTIPLIER} buffer)"
+                    )
 
             # EIP-1559 fees
             try:

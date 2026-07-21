@@ -61,16 +61,17 @@ contract AureonFlashLoanReceiver is IFlashLoanSimpleReceiver {
         _;
     }
 
-    constructor(address _pool, address _swapRouter) {
+    constructor(address _pool, address _swapRouter, address _owner) {
         require(_pool != address(0), "Invalid pool");
         require(_swapRouter != address(0), "Invalid router");
+        require(_owner != address(0), "Invalid owner");
 
         POOL = _pool;
         ADDRESSES_PROVIDER = IPoolAddressesProvider(
             0x2f39d218133AFaB8F2B819B1066c7E434Ad94E9e // Ethereum mainnet default, override per deployment
         );
         SWAP_ROUTER = ISwapRouter(_swapRouter);
-        owner = msg.sender;
+        owner = _owner;
         minProfitUSD = 2 ether; // $2 minimum
     }
 
@@ -82,6 +83,8 @@ contract AureonFlashLoanReceiver is IFlashLoanSimpleReceiver {
      * @param buyFee Uniswap V3 fee tier for buy leg (100, 500, 3000, 10000)
      * @param sellFee Uniswap V3 fee tier for sell leg
      * @param minProfit Minimum profit required (in asset token units)
+     * @param minOut0 Minimum output for the buy leg (in tokenInter units)
+     * @param minOut1 Minimum output for the sell leg (in asset token units)
      */
     function executeFlashArbitrage(
         address asset,
@@ -89,7 +92,9 @@ contract AureonFlashLoanReceiver is IFlashLoanSimpleReceiver {
         address tokenInter,
         uint24 buyFee,
         uint24 sellFee,
-        uint256 minProfit
+        uint256 minProfit,
+        uint256 minOut0,
+        uint256 minOut1
     ) external onlyOwner notPaused {
         require(asset != address(0), "Invalid asset");
         require(tokenInter != address(0), "Invalid intermediate");
@@ -98,7 +103,7 @@ contract AureonFlashLoanReceiver is IFlashLoanSimpleReceiver {
         require(sellFee == 100 || sellFee == 500 || sellFee == 3000 || sellFee == 10000, "Invalid sell fee");
 
         // Encode params for callback
-        bytes memory params = abi.encode(tokenInter, buyFee, sellFee, minProfit);
+        bytes memory params = abi.encode(tokenInter, buyFee, sellFee, minProfit, minOut0, minOut1);
 
         // Initiate Aave V3 simple flash loan
         IFlashLoanSimpleReceiver(POOL).flashLoanSimple(
@@ -125,8 +130,8 @@ contract AureonFlashLoanReceiver is IFlashLoanSimpleReceiver {
         require(msg.sender == POOL, "Invalid caller");
         require(initiator == owner, "Unauthorized initiator");
 
-        (address tokenInter, uint24 buyFee, uint24 sellFee, uint256 minProfit) =
-            abi.decode(params, (address, uint24, uint24, uint256));
+        (address tokenInter, uint24 buyFee, uint24 sellFee, uint256 minProfit, uint256 minOut0, uint256 minOut1) =
+            abi.decode(params, (address, uint24, uint24, uint256, uint256, uint256));
 
         uint256 balanceBefore = IERC20(asset).balanceOf(address(this));
 
@@ -142,7 +147,7 @@ contract AureonFlashLoanReceiver is IFlashLoanSimpleReceiver {
                 recipient: address(this),
                 deadline: block.timestamp + 60,
                 amountIn: amount,
-                amountOutMinimum: 0, // Accept any amount (profit check at end)
+                amountOutMinimum: minOut0, // Per-hop slippage floor (final profit check remains the backstop)
                 sqrtPriceLimitX96: 0
             })
         );
@@ -159,7 +164,7 @@ contract AureonFlashLoanReceiver is IFlashLoanSimpleReceiver {
                 recipient: address(this),
                 deadline: block.timestamp + 60,
                 amountIn: interAmount,
-                amountOutMinimum: 0,
+                amountOutMinimum: minOut1,
                 sqrtPriceLimitX96: 0
             })
         );

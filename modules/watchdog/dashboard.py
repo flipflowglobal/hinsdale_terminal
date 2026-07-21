@@ -11,7 +11,7 @@ Mounts at /watchdog and exposes:
 
 The dashboard is designed to be mounted inside an existing FastAPI app:
 
-    from watchdog.dashboard import router as watchdog_router
+    from modules.watchdog.dashboard import router as watchdog_router
     app.include_router(watchdog_router)
 
 Or run standalone:
@@ -29,9 +29,9 @@ from typing import Deque, List, Optional
 from fastapi import APIRouter, FastAPI, HTTPException
 from fastapi.responses import JSONResponse
 
-from watchdog.event_bus  import EventSeverity, EventType, WatchdogEvent, event_bus
-from watchdog.kernel     import kernel
-from watchdog.mind.sync  import shared_mind
+from modules.watchdog.event_bus  import EventSeverity, EventType, WatchdogEvent, event_bus
+from modules.watchdog.kernel     import kernel
+from modules.watchdog.mind.sync  import shared_mind
 
 logger = logging.getLogger("watchdog.dashboard")
 

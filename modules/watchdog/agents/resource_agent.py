@@ -28,8 +28,8 @@ try:
 except ImportError:
     _PSUTIL = False
 
-from watchdog.agents.base import WatchdogAgent
-from watchdog.event_bus import EventBus, EventSeverity, EventType, WatchdogEvent
+from modules.watchdog.agents.base import WatchdogAgent
+from modules.watchdog.event_bus import EventBus, EventSeverity, EventType, WatchdogEvent
 
 logger = logging.getLogger("watchdog.agent.resource")
 

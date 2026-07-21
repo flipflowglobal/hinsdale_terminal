@@ -61,12 +61,51 @@ tx = builder.build(
 
 from __future__ import annotations
 
+import logging
 import time
 from dataclasses import dataclass, field
 from enum import IntEnum
 from typing import Any
 
 from web3 import Web3
+
+logger = logging.getLogger(__name__)
+
+# Default slippage tolerance in basis points (50 = 0.5%) used to derive
+# amount_out_min from an expected output when no explicit minimum is given.
+DEFAULT_SLIPPAGE_BPS = 50
+
+
+def resolve_amount_out_min(
+    amount_out_min: int | None,
+    expected_out: int | None,
+    slippage_bps: int,
+    context: str,
+) -> int:
+    """
+    Resolve the effective amountOutMin slippage guard.
+
+    Priority:
+      1. An explicit amount_out_min is used as-is; 0 is an explicit opt-out
+         of slippage protection and logs a warning.
+      2. Otherwise, if expected_out is provided, derive a slippage-protected
+         minimum: expected_out * (10000 - slippage_bps) // 10000.
+      3. Otherwise fall back to 0 (unprotected) with a loud warning.
+    """
+    if amount_out_min is not None:
+        if amount_out_min == 0:
+            logger.warning(
+                f"{context}: amount_out_min=0 explicitly disables slippage "
+                "protection — trade can be sandwiched"
+            )
+        return amount_out_min
+    if expected_out is not None and expected_out > 0:
+        return expected_out * (10_000 - slippage_bps) // 10_000
+    logger.warning(
+        f"{context}: neither amount_out_min nor expected_out supplied; "
+        "defaulting to 0 (NO slippage protection)"
+    )
+    return 0
 
 
 # ── DEX type constants (mirrors NexusFlashReceiver.sol) ───────────────────────
@@ -92,15 +131,23 @@ class SwapStep:
     router:         str             # router / vault / pool address (checksum)
     token_in:       str             # ERC-20 in
     token_out:      str             # ERC-20 out
-    amount_out_min: int  = 0        # slippage guard (0 = accept any)
+    amount_out_min: int | None = None  # slippage guard; None = derive from expected_out; 0 = explicit opt-out (warns)
     fee:            int  = 3000     # Uniswap V3 fee tier (ignored for V2/Curve/Balancer)
     balancer_pool_id: bytes = field(default_factory=lambda: b"\x00" * 32)
     curve_i:        int  = 0        # Curve token-in index
     curve_j:        int  = 1        # Curve token-out index
     deadline:       int  = 0        # Unix ts; 0 = auto (now + 120s)
+    expected_out:   int  = 0        # expected token_out amount; used to derive amount_out_min
+    slippage_bps:   int  = DEFAULT_SLIPPAGE_BPS  # slippage tolerance in bps (50 = 0.5%)
 
     def resolved_deadline(self) -> int:
         return self.deadline if self.deadline > 0 else int(time.time()) + 120
+
+    def resolved_amount_out_min(self) -> int:
+        return resolve_amount_out_min(
+            self.amount_out_min, self.expected_out, self.slippage_bps,
+            f"SwapStep({self.token_in} -> {self.token_out})",
+        )
 
     def to_tuple(self) -> tuple:
         """
@@ -118,7 +165,7 @@ class SwapStep:
             Web3.to_checksum_address(self.router),
             Web3.to_checksum_address(self.token_in),
             Web3.to_checksum_address(self.token_out),
-            self.amount_out_min,
+            self.resolved_amount_out_min(),
             self.fee,
             pool_id_32,
             self.curve_i,
@@ -178,9 +225,11 @@ class FlashLoanArbitrageCalldata:
         sender: str,
         amount_wei: int,
         direction: int,
-        amount_out_min: int,
+        amount_out_min: int | None = None,
         deadline: int | None = None,
         gas_buffer: float = 1.20,
+        expected_out: int | None = None,
+        slippage_bps: int = DEFAULT_SLIPPAGE_BPS,
     ) -> dict[str, Any]:
         """
         Return a transaction dict ready for sign_transaction().
@@ -190,12 +239,22 @@ class FlashLoanArbitrageCalldata:
         sender         : caller's address (must be contract owner)
         amount_wei     : WETH to borrow (in wei)
         direction      : 0 or 1 (see class constants)
-        amount_out_min : minimum USDC from the first swap (slippage guard)
+        amount_out_min : minimum USDC from the first swap (slippage guard);
+                         None = derive from expected_out; 0 = explicit
+                         opt-out of slippage protection (logs a warning)
         deadline       : Unix timestamp; default = now + 120 s
         gas_buffer     : multiply estimatedGas by this factor (default 1.20)
+        expected_out   : expected first-swap output; used with slippage_bps
+                         to derive amount_out_min when it is None
+        slippage_bps   : slippage tolerance in basis points (default 50 = 0.5%)
         """
         if deadline is None:
             deadline = int(time.time()) + 120
+
+        amount_out_min = resolve_amount_out_min(
+            amount_out_min, expected_out, slippage_bps,
+            "FlashLoanArbitrageCalldata.build",
+        )
 
         fn = self.contract.functions.initiate(
             amount_wei,
@@ -220,12 +279,18 @@ class FlashLoanArbitrageCalldata:
         self,
         amount_wei: int,
         direction: int,
-        amount_out_min: int,
+        amount_out_min: int | None = None,
         deadline: int | None = None,
+        expected_out: int | None = None,
+        slippage_bps: int = DEFAULT_SLIPPAGE_BPS,
     ) -> bytes:
         """Return raw calldata bytes (useful for inspection / testing)."""
         if deadline is None:
             deadline = int(time.time()) + 120
+        amount_out_min = resolve_amount_out_min(
+            amount_out_min, expected_out, slippage_bps,
+            "FlashLoanArbitrageCalldata.encode_params",
+        )
         return self.contract.encode_abi(
             "initiate",
             args=[amount_wei, direction, amount_out_min, deadline],
