@@ -1,8 +1,56 @@
+# ── Secrets / environment ────────────────────────────────────────────
 .env
+.vault/
+
+# ── Python bytecode / caches ─────────────────────────────────────────
 __pycache__/
 *.pyc
-.pytest_cache/
-node_modules/
-*.log
 *.pyd
-.vault/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ── Python packaging / environments ──────────────────────────────────
+*.egg-info/
+dist/
+venv/
+.venv/
+
+# ── Rust / Cargo build output ────────────────────────────────────────
+target/
+hinsdale-rust/target/
+modules/core/rust_core/target/
+
+# ── Cython / C build intermediates ───────────────────────────────────
+# Note: *_cy.c files are Cython-generated from .pyx sources (not
+# hand-written) — safe to ignore alongside build dirs and objects.
+build/
+modules/core/build/
+*.o
+*.def
+*.so
+*_cy.c
+
+# ── Runtime data / databases (sqlite) ────────────────────────────────
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+modules/core/data/*.db*
+modules/core/data/logs/
+modules/core/data/server_out.txt
+modules/core/data/server_err.txt
+modules/core/data/*.json
+modules/core/data/*.csv
+*.jsonl
+*.err
+
+# ── Logs / misc runtime output ───────────────────────────────────────
+*.log
+node_modules/
+
+# ── OS / editor ──────────────────────────────────────────────────────
+.DS_Store
+.idea/
+.vscode/

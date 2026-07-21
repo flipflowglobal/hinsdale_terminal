@@ -110,7 +110,7 @@ class ResilientPriceEngine:
         self._uni   = None
         self._sushi = None
 
-        # Shared price cache (singleton from engine/price_cache.py)
+        # Shared price cache (singleton from modules.engine/price_cache.py)
         self._cache = None
 
         # Kalman filter for price smoothing (soft-fail)
@@ -176,7 +176,7 @@ class ResilientPriceEngine:
         """Add a 'kalman_filtered' key with the IMM-UKF smoothed price."""
         try:
             if self._kalman is None:
-                from nexus_arb.kalman_filter import KalmanFilter
+                from modules.nexus_arb.kalman_filter import KalmanFilter
                 self._kalman = KalmanFilter()
 
             ref = self._select_kalman_reference_price(prices)
@@ -277,13 +277,13 @@ class ResilientPriceEngine:
                 return
 
             try:
-                from engine.dex.uniswap_v3 import UniswapV3
+                from modules.engine.dex.uniswap_v3 import UniswapV3
                 self._uni = UniswapV3(rpc)
             except Exception as exc:
                 logger.debug("UniswapV3 client unavailable: %s", exc)
 
             try:
-                from engine.dex.sushiswap import SushiSwap
+                from modules.engine.dex.sushiswap import SushiSwap
                 self._sushi = SushiSwap(rpc)
             except Exception as exc:
                 logger.debug("SushiSwap client unavailable: %s", exc)
@@ -340,7 +340,7 @@ class ResilientPriceEngine:
     def _ensure_cache(self):
         if self._cache is None:
             try:
-                from engine.price_cache import price_cache
+                from modules.engine.price_cache import price_cache
                 self._cache = price_cache
             except Exception as exc:
                 logger.debug("Price cache init failed: %s", exc)

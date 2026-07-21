@@ -5,7 +5,7 @@ Replaces hardcoded Alchemy API keys in .env RPC URLs with
 dynamically-constructed URLs from keystore.
 
 Usage:
-    from ghost.rpc_builder import build_rpc_urls
+    from modules.ghost.rpc_builder import build_rpc_urls
     rpcs = build_rpc_urls()
     os.environ["ETH_RPC"] = rpcs["ETH_RPC"]
 """

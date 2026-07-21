@@ -100,7 +100,10 @@ class CircuitBreaker:
             return 0.0
         z = stats.norm.ppf(self.var_alpha)
         pdf_z = stats.norm.pdf(z)
-        return float(mu - sigma * pdf_z / (1.0 - self.var_alpha))
+        # Expected shortfall in the lower (loss) tail: var_alpha is the tail
+        # probability (e.g. 0.05), so the divisor is the tail mass alpha, not
+        # (1 - alpha). This makes CVaR at least as extreme as VaR.
+        return float(mu - sigma * pdf_z / self.var_alpha)
 
     def current_drawdown(self) -> float:
         if self._peak_equity <= 0:

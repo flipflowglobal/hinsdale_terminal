@@ -20,9 +20,9 @@ Resilience layers (same pattern as ResilientPriceEngine / compiler.py):
 
 Usage
 -----
-from engine.compiler.solidity_engine import NexusSolidityEngine
-from engine.compiler import contract_registry
-from engine.mainnet.alchemy_client import AlchemyClient
+from modules.engine.compiler.solidity_engine import NexusSolidityEngine
+from modules.engine.compiler import contract_registry
+from modules.engine.mainnet.alchemy_client import AlchemyClient
 
 engine = NexusSolidityEngine()
 spec   = contract_registry.get("NexusFlashReceiver")
@@ -54,8 +54,8 @@ from typing import Any, Optional
 import requests
 from web3 import Web3
 
-from engine.compiler.contract_registry import ContractSpec
-from engine.mainnet.alchemy_client import AlchemyClient
+from modules.engine.compiler.contract_registry import ContractSpec
+from modules.engine.mainnet.alchemy_client import AlchemyClient
 
 log = logging.getLogger("aureon.nexus_compiler")
 

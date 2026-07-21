@@ -26,10 +26,10 @@ import time
 from abc import ABC, abstractmethod
 from typing import TYPE_CHECKING, Optional
 
-from watchdog.event_bus import EventBus, EventSeverity, EventType, WatchdogEvent
+from modules.watchdog.event_bus import EventBus, EventSeverity, EventType, WatchdogEvent
 
 if TYPE_CHECKING:
-    from watchdog.mind.sync import SyncBridge
+    from modules.watchdog.mind.sync import SyncBridge
 
 logger = logging.getLogger("watchdog.agent.base")
 

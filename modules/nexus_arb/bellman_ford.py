@@ -224,7 +224,7 @@ class BellmanFordScanner:
         """
         try:
             from modules.algorithms.alg_001_spfa_bellman_ford import SPFABellmanFord, AlgorithmConfig
-            algo = SPFABellmanFord(AlgorithmConfig(max_cycles=self.config.get("max_cycles", 10)))
+            algo = SPFABellmanFord(AlgorithmConfig(max_cycles=self._cfg.get("max_cycles", 10)))
             prices = {}
             for u_sym in graph:
                 for v_sym, (price, fee, liq_usd) in graph.get(u_sym, {}).items():

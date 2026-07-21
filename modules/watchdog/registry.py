@@ -15,9 +15,9 @@ import logging
 from pathlib import Path
 from typing import Dict, Iterator, List, Optional
 
-from watchdog.agents.base          import WatchdogAgent
-from watchdog.agents.file_agent    import FileAgent
-from watchdog.event_bus            import EventBus
+from modules.watchdog.agents.base          import WatchdogAgent
+from modules.watchdog.agents.file_agent    import FileAgent
+from modules.watchdog.event_bus            import EventBus
 
 logger = logging.getLogger("watchdog.registry")
 

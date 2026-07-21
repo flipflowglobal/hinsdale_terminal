@@ -21,7 +21,7 @@ import time
 from collections import deque
 from typing import Callable, Coroutine, Dict, List, Optional
 
-from watchdog.mind.shard import AgentShard
+from modules.watchdog.mind.shard import AgentShard
 
 logger = logging.getLogger("watchdog.mind.core")
 

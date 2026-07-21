@@ -4,7 +4,7 @@ watchdog/__init__.py — Watchdog Legion public API.
 Quick-start
 -----------
     import asyncio
-    from watchdog import kernel, start_watchdog, stop_watchdog
+    from modules.watchdog import kernel, start_watchdog, stop_watchdog
 
     async def main():
         await start_watchdog()   # launches all agents
@@ -14,8 +14,8 @@ Quick-start
 Or integrate into an existing FastAPI app:
 
     from fastapi import FastAPI
-    from watchdog.dashboard import router as watchdog_router
-    from watchdog import kernel
+    from modules.watchdog.dashboard import router as watchdog_router
+    from modules.watchdog import kernel
 
     app = FastAPI()
     app.include_router(watchdog_router)
@@ -31,12 +31,12 @@ Or integrate into an existing FastAPI app:
 
 from __future__ import annotations
 
-from watchdog.event_bus         import EventBus, EventSeverity, EventType, WatchdogEvent, event_bus
-from watchdog.kernel            import WatchdogKernel, kernel
-from watchdog.registry          import AgentRegistry
-from watchdog.healing.actions   import HealingStrategy, healing_strategy
-from watchdog.mind.sync         import SharedMind, SyncBridge, shared_mind
-from watchdog.agents            import (
+from modules.watchdog.event_bus         import EventBus, EventSeverity, EventType, WatchdogEvent, event_bus
+from modules.watchdog.kernel            import WatchdogKernel, kernel
+from modules.watchdog.registry          import AgentRegistry
+from modules.watchdog.healing.actions   import HealingStrategy, healing_strategy
+from modules.watchdog.mind.sync         import SharedMind, SyncBridge, shared_mind
+from modules.watchdog.agents            import (
     WatchdogAgent,
     DatabaseAgent,
     FileAgent,

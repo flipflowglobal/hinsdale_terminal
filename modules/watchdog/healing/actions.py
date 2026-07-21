@@ -18,7 +18,7 @@ from dataclasses import dataclass
 from enum import Enum, auto
 from typing import Dict, Optional
 
-from watchdog.event_bus import EventSeverity, EventType, WatchdogEvent
+from modules.watchdog.event_bus import EventSeverity, EventType, WatchdogEvent
 
 logger = logging.getLogger("watchdog.healing")
 

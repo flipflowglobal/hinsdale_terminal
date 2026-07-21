@@ -22,7 +22,7 @@ Signing and broadcasting transactions are handled outside this module.
 
 Usage
 -----
-from engine.compiler.calldata_builder import FlashLoanArbitrageCalldata, SwapStep, DEX
+from modules.engine.compiler.calldata_builder import FlashLoanArbitrageCalldata, SwapStep, DEX
 
 # Simple arb (FlashLoanArbitrage)
 builder = FlashLoanArbitrageCalldata(
@@ -38,7 +38,7 @@ calldata = builder.build(
 )
 
 # Multi-DEX arb (NexusFlashReceiver)
-from engine.compiler.calldata_builder import NexusFlashCalldataBuilder, SwapStep, DEX
+from modules.engine.compiler.calldata_builder import NexusFlashCalldataBuilder, SwapStep, DEX
 
 steps = [
     SwapStep(dex=DEX.UNI_V3, router=UNI_ROUTER, token_in=WETH, token_out=USDC,

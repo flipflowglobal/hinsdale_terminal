@@ -5,7 +5,7 @@ NexusSolidityEngine package — Solidity compilation for flash-loan contracts.
 
 Quick-start
 -----------
-    from engine.compiler import NexusSolidityEngine, contract_registry
+    from modules.compiler import NexusSolidityEngine, contract_registry
 
     engine = NexusSolidityEngine()
     spec   = contract_registry.get("NexusFlashReceiver")
@@ -15,9 +15,9 @@ Quick-start
                             rpc_url=..., private_key=...)
 """
 
-from engine.compiler.solidity_engine import NexusSolidityEngine, CompileResult
-from engine.compiler import contract_registry
-from engine.compiler.calldata_builder import (
+from .solidity_engine import NexusSolidityEngine, CompileResult
+from . import contract_registry
+from .calldata_builder import (
     DEX,
     SwapStep,
     encode_steps,

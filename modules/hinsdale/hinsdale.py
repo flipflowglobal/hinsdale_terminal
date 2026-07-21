@@ -6,7 +6,7 @@ Wraps the Rust `hinsdale-cli` binary via subprocess (zero-copy JSON pipe).
 Falls back to pure-Python disassembler if binary not found.
 
 Usage:
-    from hinsdale import Hinsdale
+    from modules.hinsdale.hinsdale import Hinsdale
     h = Hinsdale()
     r = h.analyze("608060405234801561000f...")
     print(r.pseudo_source)

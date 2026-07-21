@@ -225,7 +225,7 @@ class TradingAgent:
     def _build_advanced_scorer(self):
         """Instantiate ShapleyScorer for multi-agent attribution (soft fail)."""
         try:
-            from nexus_arb.shapley_scorer import ShapleyScorer
+            from modules.nexus_arb.shapley_scorer import ShapleyScorer
             return ShapleyScorer(n_players=5, n_samples=128)
         except Exception:
             return None
@@ -239,25 +239,25 @@ class TradingAgent:
         """Instantiate the algorithm appropriate for this agent's strategy."""
         s = self.config.strategy
         if s == Strategy.ARB:
-            from nexus_arb.algorithms.bellman_ford import BellmanFordArb
+            from modules.nexus_arb.algorithms.bellman_ford import BellmanFordArb
             return BellmanFordArb()
 
         if s == Strategy.PPO:
-            from nexus_arb.algorithms.ppo import TradingPolicy
+            from modules.nexus_arb.algorithms.ppo import TradingPolicy
             return TradingPolicy(hidden_dim=64, gamma=0.99, seed=42)
 
         if s == Strategy.MEAN_REVERSION:
-            from nexus_arb.algorithms.cma_es import CMAES
+            from modules.nexus_arb.algorithms.cma_es import CMAES
             # 3 parameters: window, threshold, position_scale
             return CMAES(n_dim=3, sigma0=0.3, seed=42)
 
         if s == Strategy.FLASH_LOAN:
-            from nexus_arb.algorithms.thompson_sampling import ThompsonSamplingBandit
+            from modules.nexus_arb.algorithms.thompson_sampling import ThompsonSamplingBandit
             dexes = ["uniswap_v3", "sushiswap", "curve", "balancer", "camelot"]
             return ThompsonSamplingBandit(arms=dexes, seed=42)
 
         if s == Strategy.ADAPTIVE:
-            from nexus_arb.algorithms.ukf import UnscentedKalmanFilter
+            from modules.nexus_arb.algorithms.ukf import UnscentedKalmanFilter
             return UnscentedKalmanFilter()
 
         raise ValueError(f"Unknown strategy: {s}")
@@ -416,7 +416,7 @@ class TradingAgent:
 
     def _cycle_ppo(self, price: float) -> tuple[str, float]:
         """PPO policy selects action from encoded market state."""
-        from nexus_arb.algorithms.ppo import TradingPolicy, Transition
+        from modules.nexus_arb.algorithms.ppo import TradingPolicy, Transition
         policy: TradingPolicy = self._algorithm
 
         equity    = self._capital + self._position_eth * price
@@ -541,7 +541,7 @@ class TradingAgent:
         ukf    = self._algorithm
         bandit = getattr(self, "_adaptive_bandit", None)
         if bandit is None:
-            from nexus_arb.algorithms.thompson_sampling import ThompsonSamplingBandit
+            from modules.nexus_arb.algorithms.thompson_sampling import ThompsonSamplingBandit
             bandit = ThompsonSamplingBandit(
                 ["uniswap_v3", "sushiswap", "curve", "balancer"], seed=1
             )

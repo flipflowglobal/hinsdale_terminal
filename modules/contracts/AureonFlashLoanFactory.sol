@@ -10,6 +10,9 @@ pragma solidity ^0.8.20;
 import {AureonFlashLoanReceiver} from "./AureonFlashLoanReceiver.sol";
 
 contract AureonFlashLoanFactory {
+    // Factory owner (admin for chain configuration)
+    address public owner;
+
     // Deployed receiver tracking
     mapping(address => bool) public isDeployed;
     address[] public allReceivers;
@@ -24,8 +27,16 @@ contract AureonFlashLoanFactory {
 
     event ReceiverDeployed(address receiver, address pool, address router, address owner);
     event ChainConfigSet(uint256 chainId, address pool, address router);
+    event OwnershipTransferred(address previousOwner, address newOwner);
+
+    modifier onlyOwner() {
+        require(msg.sender == owner, "Not owner");
+        _;
+    }
 
     constructor() {
+        owner = msg.sender;
+
         // Ethereum mainnet defaults
         chainConfigs[1] = ChainConfig({
             pool: 0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2,
@@ -63,7 +74,8 @@ contract AureonFlashLoanFactory {
 
         AureonFlashLoanReceiver receiver = new AureonFlashLoanReceiver(
             config.pool,
-            config.swapRouter
+            config.swapRouter,
+            msg.sender
         );
 
         address addr = address(receiver);
@@ -81,7 +93,7 @@ contract AureonFlashLoanFactory {
         require(pool != address(0), "Invalid pool");
         require(router != address(0), "Invalid router");
 
-        AureonFlashLoanReceiver receiver = new AureonFlashLoanReceiver(pool, router);
+        AureonFlashLoanReceiver receiver = new AureonFlashLoanReceiver(pool, router, msg.sender);
 
         address addr = address(receiver);
         isDeployed[addr] = true;
@@ -94,9 +106,18 @@ contract AureonFlashLoanFactory {
     /**
      * @notice Set chain configuration (owner only)
      */
-    function setChainConfig(uint256 chainId, address pool, address router) external {
+    function setChainConfig(uint256 chainId, address pool, address router) external onlyOwner {
         chainConfigs[chainId] = ChainConfig(pool, router);
         emit ChainConfigSet(chainId, pool, router);
+    }
+
+    /**
+     * @notice Transfer factory ownership (owner only)
+     */
+    function transferOwnership(address newOwner) external onlyOwner {
+        require(newOwner != address(0), "Invalid owner");
+        emit OwnershipTransferred(owner, newOwner);
+        owner = newOwner;
     }
 
     /**

@@ -7,7 +7,7 @@ intelligence rather than a collection of isolated monitors.
 
 Quick reference
 ---------------
-    from watchdog.mind import shared_mind, SharedMind, SyncBridge
+    from modules.watchdog.mind import shared_mind, SharedMind, SyncBridge
 
     # Kernel gives each agent its bridge at startup:
     bridge = shared_mind.connect("my-agent")
@@ -24,16 +24,16 @@ Quick reference
         await agent.heal(event)
 """
 
-from watchdog.mind.shard     import AgentShard, Observation
-from watchdog.mind.core      import MindCore, mind_core
-from watchdog.mind.consensus import (
+from modules.watchdog.mind.shard     import AgentShard, Observation
+from modules.watchdog.mind.core      import MindCore, mind_core
+from modules.watchdog.mind.consensus import (
     ConsensusEngine,
     ConsensusResult,
     HealProposal,
     Vote,
     consensus_engine,
 )
-from watchdog.mind.sync      import SharedMind, SyncBridge, shared_mind
+from modules.watchdog.mind.sync      import SharedMind, SyncBridge, shared_mind
 
 __all__ = [
     # Shard

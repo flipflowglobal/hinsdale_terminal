@@ -2,7 +2,7 @@
 Ghost Proxy Chain — route all outbound HTTP through SOCKS5 proxies.
 
 Usage:
-    from ghost.proxy import patch_requests
+    from modules.ghost.proxy import patch_requests
     patch_requests(["socks5://host1:1080", "socks5://host2:1080"])
 """
 

@@ -1,4 +1,0 @@
-INFO:     Uvicorn running on http://0.0.0.0:5001 (Press CTRL+C to quit)
-INFO:     Started parent process [10716]
-INFO:     Waiting for child process [13220]
-INFO:     Child process [13220] died

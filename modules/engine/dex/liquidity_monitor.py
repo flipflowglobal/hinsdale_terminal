@@ -12,7 +12,7 @@ import logging
 import os
 from typing import Optional
 
-from engine.price_cache import price_cache
+from modules.engine.price_cache import price_cache
 
 logger = logging.getLogger("aureon.liquidity_monitor")
 
