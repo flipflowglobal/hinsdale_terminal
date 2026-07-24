@@ -11,3 +11,4 @@ cryptography>=44.0
 numba>=0.61
 cvxpy>=1.6
 py-solc-x>=2.0,<3.0
+python-dotenv

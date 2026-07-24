@@ -1,0 +1,22 @@
+{
+  "name": "hinsdale-terminal-desktop",
+  "version": "1.0.0",
+  "description": "Hinsdale DeFi Flash Loan Arbitrage Desktop Terminal",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "echo \"No test specified\""
+  },
+  "keywords": [
+    "defi",
+    "flashloan",
+    "arbitrage",
+    "trading",
+    "electron"
+  ],
+  "author": "FlipFlow Global",
+  "license": "BSL-1.1",
+  "devDependencies": {
+    "electron": "^34.0.0"
+  }
+}

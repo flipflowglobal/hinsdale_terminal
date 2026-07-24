@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hinsdale Terminal — DeFi Arbitrage Desk</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header Bar -->
+  <header>
+    <div class="brand">
+      <div class="logo-icon">H</div>
+      <div class="brand-title">
+        <h1>HINSDALE TERMINAL</h1>
+        <span>DeFi Flash Loan Arbitrage Desk</span>
+      </div>
+    </div>
+    
+    <div class="header-controls">
+      <div id="statusBadge" class="status-badge">
+        <span class="status-dot"></span>
+        <span id="statusText">STOPPED</span>
+      </div>
+
+      <button id="scanBtn" class="btn btn-secondary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        One-Shot Scan
+      </button>
+
+      <button id="toggleBotBtn" class="btn btn-primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Start Arbitrage Bot
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="app-container">
+    <!-- Top Stats Row -->
+    <div class="metrics-row">
+      <div class="metric-card">
+        <div class="metric-header">
+          <span class="metric-title">Max Position Cap</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent-gold)" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <div class="metric-value" id="metricMaxPosition">$10.00</div>
+        <div class="metric-sub">Protected max single trade</div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-header">
+          <span class="metric-title">Gas Budget Cap</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <div class="metric-value" id="metricGasBudget">$10.00</div>
+        <div class="metric-sub">Protected max user gas cost</div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-header">
+          <span class="metric-title">Min Profit Target</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent-green)" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        </div>
+        <div class="metric-value" id="metricMinProfit">$0.50</div>
+        <div class="metric-sub">Profits allowed > $10</div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-header">
+          <span class="metric-title">Active Chain</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent-purple)" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        </div>
+        <div class="metric-value" id="metricActiveChain">Ethereum</div>
+        <div class="metric-sub" id="metricChainId">Chain ID: 1</div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs-header">
+      <button class="tab-btn active" data-tab="tab-logs">Console & Logs</button>
+      <button class="tab-btn" data-tab="tab-config">Trading & Safety Config</button>
+      <button class="tab-btn" data-tab="tab-arbitrage">Pools & Arbitrage Monitor</button>
+      <button class="tab-btn" data-tab="tab-network">RPC & Contract Status</button>
+    </div>
+
+    <!-- Tab Panels Container -->
+    <div class="content-area">
+      <!-- Tab 1: Console Logs -->
+      <div id="tab-logs" class="tab-panel active">
+        <div class="terminal-bar">
+          <div class="terminal-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            LIVE SYSTEM CONSOLE
+          </div>
+          <div class="terminal-actions">
+            <input type="text" id="logSearchInput" class="search-input" placeholder="Filter log output...">
+            <button id="clearLogsBtn" class="btn btn-secondary" style="padding: 4px 10px; font-size: 11px;">Clear Console</button>
+          </div>
+        </div>
+        <div id="terminalOutput" class="terminal-output"></div>
+      </div>
+
+      <!-- Tab 2: Config -->
+      <div id="tab-config" class="tab-panel">
+        <div style="margin-bottom: 16px;">
+          <h3 style="font-size: 16px; margin-bottom: 4px;">Parameter Configuration</h3>
+          <p style="font-size: 12px; color: var(--text-muted);">Configures trading parameters with strict $10 user cost & position bounds.</p>
+        </div>
+        <div class="config-grid">
+          <div class="form-group">
+            <label>Max Position USD ($)</label>
+            <input type="number" id="inputMaxPosition" class="form-control" step="0.5" max="10.0" value="10.0">
+            <span class="cap-badge">Enforced cap: Maximum $10.00</span>
+          </div>
+
+          <div class="form-group">
+            <label>Gas Budget USD ($)</label>
+            <input type="number" id="inputGasBudget" class="form-control" step="0.5" max="10.0" value="10.0">
+            <span class="cap-badge">Enforced cap: Maximum $10.00</span>
+          </div>
+
+          <div class="form-group">
+            <label>Min Profit USD ($)</label>
+            <input type="number" id="inputMinProfit" class="form-control" step="0.1" value="0.5">
+            <span class="cap-badge" style="color: var(--accent-green);">Profits can exceed $10</span>
+          </div>
+
+          <div class="form-group">
+            <label>Scan Interval (Seconds)</label>
+            <input type="number" id="inputScanInterval" class="form-control" step="0.5" value="5.0">
+          </div>
+
+          <div class="form-group">
+            <label>Active Chain</label>
+            <select id="selectActiveChain" class="form-control">
+              <option value="ethereum">Ethereum (Mainnet)</option>
+              <option value="arbitrum">Arbitrum</option>
+              <option value="optimism">Optimism</option>
+              <option value="base">Base</option>
+              <option value="polygon">Polygon</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Dry Run Mode</label>
+            <select id="selectDryRun" class="form-control">
+              <option value="true">Enabled (Paper Trading Simulation)</option>
+              <option value="false">Disabled (Live Execution)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-top: 24px; display: flex; justify-content: flex-end;">
+          <button id="saveConfigBtn" class="btn btn-primary">Save & Apply Configuration</button>
+        </div>
+      </div>
+
+      <!-- Tab 3: Arbitrage Monitor -->
+      <div id="tab-arbitrage" class="tab-panel">
+        <table class="arb-table">
+          <thead>
+            <tr>
+              <th>DEX Route / Pair</th>
+              <th>Scan Strategy</th>
+              <th>Est. Spread %</th>
+              <th>Gas Cost</th>
+              <th>Trade Cap</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>WETH / USDC (Uniswap v3 → Sushiswap)</td>
+              <td>Mean Reversion / Bellman-Ford</td>
+              <td class="spread-positive">+0.85%</td>
+              <td>$4.20</td>
+              <td>$10.00</td>
+              <td><span style="color: var(--accent-green)">Feasible</span></td>
+            </tr>
+            <tr>
+              <td>WETH / USDT (AAVE v3 Flash Loan)</td>
+              <td>Flash Loan Tri-Arbitrage</td>
+              <td class="spread-positive">+1.12%</td>
+              <td>$6.80</td>
+              <td>$10.00</td>
+              <td><span style="color: var(--accent-green)">Feasible</span></td>
+            </tr>
+            <tr>
+              <td>WBTC / WETH (Uniswap v3 → Curve)</td>
+              <td>Cross-DEX Arbitrage</td>
+              <td>+0.15%</td>
+              <td>$8.50</td>
+              <td>$10.00</td>
+              <td><span style="color: var(--text-muted)">Below Threshold</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Tab 4: Network & RPC -->
+      <div id="tab-network" class="tab-panel">
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;">
+          <div style="background: rgba(0,0,0,0.2); padding: 16px; border-radius: 8px;">
+            <h4 style="color: var(--accent-cyan); margin-bottom: 8px;">RPC Endpoints</h4>
+            <p style="font-size: 12px; margin-bottom: 4px;"><strong>Ethereum:</strong> https://eth-mainnet.g.alchemy.com/v2/aQn...</p>
+            <p style="font-size: 12px; margin-bottom: 4px;"><strong>Arbitrum:</strong> https://arb-mainnet.g.alchemy.com/v2/aQn...</p>
+            <p style="font-size: 12px;"><strong>Optimism:</strong> https://opt-mainnet.g.alchemy.com/v2/aQn...</p>
+          </div>
+          <div style="background: rgba(0,0,0,0.2); padding: 16px; border-radius: 8px;">
+            <h4 style="color: var(--accent-purple); margin-bottom: 8px;">DeFi Contract Bindings</h4>
+            <p style="font-size: 12px; margin-bottom: 4px;"><strong>AAVE Pool V3:</strong> 0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2</p>
+            <p style="font-size: 12px; margin-bottom: 4px;"><strong>Uniswap Router:</strong> 0xE592427A0AEce92De3Edee1F18E0157C05861564</p>
+            <p style="font-size: 12px;"><strong>WETH Token:</strong> 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
