@@ -152,7 +152,7 @@ class FlashLoanTerminal:
         self.portfolio  = Portfolio(initial_usd=float(os.getenv("INITIAL_USD", "10000")))
         self.risk       = RiskManager(
             max_daily_trades=int(os.getenv("MAX_DAILY_TRADES", "20")),
-            max_position_usd=float(os.getenv("MAX_POSITION_USD", "2000")),
+            max_position_usd=float(os.getenv("MAX_POSITION_USD", "10.0")),
         )
         self.arb        = ArbitrageScanner(rpc_url=_rpc_url())
         self.liquidity  = LiquidityMonitor()
